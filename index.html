@@ -1,0 +1,284 @@
+[<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WHATSAPP UNBAN TOOL</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔧</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    * { 
+      box-sizing: border-box; 
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: "Orbitron", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #000000 0%, #0a0a2a 100%);
+      color: #0ff;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 20px;
+      padding-top: 100px;
+    }
+    
+    #app {
+      background: rgba(0, 0, 0, 0.85);
+      border: 3px solid #00ffff;
+      box-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff, 0 0 60px #00ffff;
+      padding: 20px 30px;
+      max-width: 400px;
+      width: 90%;
+      border-radius: 18px;
+      text-align: center;
+      position: relative;
+    }
+    
+    h1 {
+      font-size: 22px;
+      color: aqua;
+      text-shadow: 0 0 10px blue, 0 0 5px #0ff;
+      margin: 10px 0;
+      padding: 10px;
+      border-radius: 15px;
+      background: rgba(0, 0, 30, 0.5);
+    }
+    
+    .row {
+      text-align: left;
+      margin-top: 15px;
+    }
+    
+    .label {
+      font-weight: 700;
+      display: block;
+      margin-bottom: 6px;
+      letter-spacing: .5px;
+      color: #0ff;
+    }
+    
+    select, input {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border-radius: 10px;
+      border: 2px solid #0ff;
+      background-color: #000;
+      color: #0ff;
+      font-family: inherit;
+      font-size: 14px;
+    }
+    
+    input::placeholder {
+      color: #0aa;
+      opacity: 0.7;
+    }
+    
+    button {
+      width: 100%;
+      padding: 12px;
+      margin: 15px 0;
+      border-radius: 10px;
+      border: 2px solid #0ff;
+      background-color: #000;
+      color: #0ff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .3s;
+      box-shadow: 0 0 10px #0ff, 0 0 20px #00f;
+    }
+    
+    button:hover {
+      background-color: #0ff;
+      color: #000;
+      transform: scale(1.04);
+    }
+    
+    .footer {
+      margin-top: 18px;
+      font-size: 13px;
+      color: #0ff;
+      opacity: .95;
+      line-height: 1.4;
+    }
+    
+    #wtsp {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: bold;
+      border: 2px solid #0ff;
+      color: #000;
+      background-color: #0ff;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: .3s;
+      box-shadow: 0 0 10px #0ff;
+    }
+    
+    #wtsp:hover {
+      background-color: #000;
+      color: #0ff;
+      transform: scale(1.05);
+    }
+    
+    .popup {
+      display: none;
+      position: fixed;
+      top: 20px;
+      width: 80%;
+      max-width: 350px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: yellow;
+      color: black;
+      border: 2px solid black;
+      padding: 15px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 100;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    @media (max-width: 480px) {
+      body {
+        padding-top: 50px;
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+      
+      #app {
+        padding: 15px 20px;
+      }
+      
+      h1 {
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <h1>WHATSAPP UNBAN TOOL BY ANAYAT KING</h1>
+
+    <div class="row">
+      <label class="label" for="number">ENTER NUMBER</label>
+      <input type="number" id="number" placeholder="eg: 03334423162" />
+    </div>
+
+    <div class="row">
+      <label class="label" for="banType">SELECT UNBAN OPTION</label>
+      <select id="banType">
+        <option value="normal">TEMPORARY BAN</option>
+        <option value="permanent">PERMANENT BAN</option>
+      </select>
+    </div>
+
+    <button id="sendBtn" onclick="sendUnbanRequest()">SEND UNBAN REQUEST</button>
+
+    <div class="popup" id="popup"></div>
+
+    <div class="footer">
+      HANDLE BY ANAYAT KING<br><br>
+      ©2025 | SUPPORTED BY ANAYAT KING 
+    </div>
+
+    <a id="wtsp" href="https://whatsapp.com/channel/0029VazD13559PwKsP7nkE42?mode=ac_t" target="_blank">JOIN MY GROUP</a>
+  </div>  
+
+  <script>
+    const prompts = {
+      normal: {
+        1: `Dear WhatsApp Support Team,
+
+I am writing to urgently request a review of my WhatsApp account which has been temporarily banned.  
+My number is: NUMBER_HERE 
+
+I believe this ban is a result of a misunderstanding. Recently, I had an online conflict with someone who was trying to harm me digitally. I suspect that due to false reporting or suspicious activities caused by this person, my number was wrongly flagged and banned.  
+
+I want to sincerely clarify that I have never used WhatsApp for any illegal, abusive, or harmful purpose. I respect and fully agree with WhatsApp's Terms of Service. I only use WhatsApp for personal communication with my family, friends, and for important daily life matters.  
+
+This number is very important for me because it is linked with my family contacts, my work, and many essential services. Losing access to this number is creating serious personal and professional difficulties for me.  
+
+I kindly request you to give my account one more chance by reviewing it manually. I assure you that in the future, I will strictly follow all the community guidelines and policies to ensure such an issue never happens again.  
+
+Please understand my situation and help me restore access to my WhatsApp account. Your support means a lot to me, and I will be very grateful for your assistance in resolving this matter.  
+
+Thank you for your time and consideration.  
+
+Sincerely,  
+A concerned user`
+      },
+      permanent: {  
+        1: `Dear WhatsApp Support Team,
+
+I am writing to appeal the permanent ban on my WhatsApp account.
+
+Account Information:
+- Phone Number: NUMBER_HERE
+- Email ID: [Your Email Address]
+
+I believe my account was banned due to a misunderstanding or false reporting. I understand that WhatsApp has strict community guidelines, and I want to assure you that I always strive to follow them.
+
+The situation leading to the ban was related to a personal conflict where the other party may have falsely reported my account. I have never engaged in any activities that violate WhatsApp's terms of service intentionally.
+
+This WhatsApp account is crucial for my personal and professional communication. Losing access has caused significant inconvenience as I'm unable to connect with family, friends, and important contacts.
+
+I kindly request you to review my case and consider reinstating my account. I promise to be more careful in my interactions and strictly adhere to all WhatsApp guidelines in the future.
+
+Thank you for your time and consideration.
+
+Sincerely,
+A concerned user`
+      }
+    };
+
+    function showPopup(message) {
+        const popup = document.getElementById('popup');
+        popup.innerText = message;
+        popup.style.display = 'block';
+        popup.style.opacity = '1';
+
+        setTimeout(() => {
+            popup.style.opacity = '0';
+            setTimeout(() => { popup.style.display = 'none'; }, 300);
+        }, 3000);
+    }
+
+    function isValidNumber(v) {
+        return /^0\d{10}$/.test(v.trim());
+    }
+
+    function sendUnbanRequest() {
+        const number = document.getElementById('number').value.trim();
+        const banType = document.getElementById('banType').value;
+
+        if (!number) {
+            showPopup("Please enter your number!");
+            return;
+        }
+        if (!isValidNumber(number)) {
+            showPopup("Enter a valid number: 03XXXXXXXXX (11 digits)");
+            return;
+        }
+
+        const promptId = 1; 
+        const raw = prompts[banType][promptId].replaceAll('NUMBER_HERE', number);
+        const subject = encodeURIComponent('Unban Request for ' + number);
+        const body = encodeURIComponent(raw);
+        const mailto = `mailto:support@support.whatsapp.com?subject=${subject}&body=${body}`;
+        window.location.href = mailto;
+        
+        showPopup("Email client opened. Please check your email app.");
+    }
+  </script>
+</body>
+</html>]
